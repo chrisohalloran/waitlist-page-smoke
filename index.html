@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waitlist.page — Launch your waitlist in 60 seconds</title>
+  <meta name="description" content="One-click viral waitlist pages for indie hackers and startup founders. 60-second setup, built-in referral mechanics, free forever for your first launch.">
+  <meta property="og:title" content="Waitlist.page — Launch your waitlist in 60 seconds">
+  <meta property="og:description" content="Viral referrals built in. Free forever for your first launch. Launchrock is dead — we built what should've replaced it.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Waitlist.page — Launch your waitlist in 60 seconds">
+  <meta name="twitter:description" content="One-click viral waitlist pages for indie hackers. 60-second setup, built-in referrals, free.">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent: #6C3AFF;
+      --accent-hover: #5928E0;
+      --bg: #FAFAFA;
+      --text: #1A1A1A;
+      --text-secondary: #666;
+      --border: #E0E0E0;
+      --card-bg: #FFFFFF;
+      --success: #10B981;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Nav */
+    nav {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--accent); }
+    .nav-tag {
+      font-size: 12px;
+      color: var(--accent);
+      background: rgba(108, 58, 255, 0.08);
+      padding: 4px 10px;
+      border-radius: 100px;
+      font-weight: 600;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 60px;
+      text-align: left;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, var(--accent), #A855F7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero .subhead {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+    .dead-tag {
+      display: inline-block;
+      font-size: 13px;
+      color: #DC2626;
+      background: rgba(220, 38, 38, 0.08);
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    /* Form */
+    .signup-form {
+      display: flex;
+      gap: 10px;
+      max-width: 480px;
+    }
+    .signup-form input[type="email"] {
+      flex: 1;
+      padding: 14px 18px;
+      font-size: 16px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s;
+      background: var(--card-bg);
+    }
+    .signup-form input[type="email"]:focus {
+      border-color: var(--accent);
+    }
+    .signup-form button {
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: 700;
+      color: white;
+      background: var(--accent);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+    .signup-form button:hover { background: var(--accent-hover); }
+    .signup-form button:active { transform: scale(0.98); }
+    .form-note {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 12px;
+    }
+
+    /* Success State */
+    .success-state {
+      display: none;
+      max-width: 480px;
+    }
+    .success-state.visible { display: block; }
+    .success-check {
+      width: 48px;
+      height: 48px;
+      background: var(--success);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .success-check svg { width: 24px; height: 24px; }
+    .success-state h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .success-state p {
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .referral-box {
+      background: var(--card-bg);
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .referral-box h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--accent);
+    }
+    .referral-box p {
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .share-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .share-btn {
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card-bg);
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--text);
+      transition: background 0.2s;
+    }
+    .share-btn:hover { background: var(--bg); }
+
+    /* Benefits */
+    .benefits {
+      padding: 60px 0;
+      border-top: 1px solid var(--border);
+    }
+    .benefit {
+      padding: 32px 0;
+    }
+    .benefit + .benefit {
+      border-top: 1px solid var(--border);
+    }
+    .benefit-number {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .benefit h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+    .benefit p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      max-width: 560px;
+    }
+
+    /* Pricing callout */
+    .pricing {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin: 20px 0 60px;
+      text-align: center;
+    }
+    .pricing .price {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+    .pricing .price span {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .pricing .price-note {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+    .pricing .vs {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 12px;
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    /* Social proof */
+    .proof {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+    }
+    .proof blockquote {
+      font-size: 17px;
+      font-style: italic;
+      color: var(--text-secondary);
+      border-left: 3px solid var(--accent);
+      padding-left: 20px;
+      max-width: 520px;
+    }
+
+    /* Bottom CTA */
+    .bottom-cta {
+      padding: 60px 0 40px;
+      border-top: 1px solid var(--border);
+    }
+    .bottom-cta h2 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+    .bottom-cta p {
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Loading state */
+    .btn-loading {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    @media (max-width: 540px) {
+      .hero { padding: 60px 0 40px; }
+      .signup-form { flex-direction: column; }
+      .signup-form button { width: 100%; }
+      .share-buttons { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container">
+      <a href="/" class="logo">waitlist<span>.page</span></a>
+      <span class="nav-tag">Coming Soon</span>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <div class="dead-tag">Launchrock is dead. GetWaitlist killed their free tier.</div>
+      <h1>Launch your waitlist in <span class="highlight">60 seconds.</span><br>Not 60 minutes.</h1>
+      <p class="subhead">One click. Viral referrals built in. Free forever for your first launch. We built what should've replaced Launchrock.</p>
+
+      <div id="signup-section">
+        <form class="signup-form" id="signup-form">
+          <input type="email" name="email" placeholder="you@example.com" required autocomplete="email" aria-label="Email address">
+          <button type="submit">Get early access</button>
+        </form>
+        <p class="form-note">We'll send exactly one email when we launch. No spam, no sequences.</p>
+      </div>
+
+      <div class="success-state" id="success-state">
+        <div class="success-check">
+          <svg fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h2>You're on the list!</h2>
+        <p>Share your link to move up the waitlist. Every friend who signs up bumps you closer to early access.</p>
+        <div class="referral-box">
+          <h3>Move up the list</h3>
+          <p>Share with founders who'd use this. The more who join through your link, the earlier you get access.</p>
+          <div class="share-buttons">
+            <a class="share-btn" id="share-twitter" href="#" target="_blank" rel="noopener">Share on X</a>
+            <a class="share-btn" id="share-linkedin" href="#" target="_blank" rel="noopener">Share on LinkedIn</a>
+            <a class="share-btn" id="copy-link" href="#">Copy referral link</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="benefits">
+    <div class="container">
+      <div class="benefit">
+        <div class="benefit-number">01</div>
+        <h3>Live in 60 seconds, not 60 minutes</h3>
+        <p>Type your product name, pick a color, hit publish. Your waitlist page is live with a custom URL, email capture, and mobile-ready design. No drag-and-drop builders. No templates to "customize."</p>
+      </div>
+      <div class="benefit">
+        <div class="benefit-number">02</div>
+        <h3>Built-in viral referrals (not a $35/mo add-on)</h3>
+        <p>Every signup gets a unique referral link and sees their position. Referrals bump them up. Your signups recruit your next signups — the mechanic that made Robinhood's waitlist legendary, included free.</p>
+      </div>
+      <div class="benefit">
+        <div class="benefit-number">03</div>
+        <h3>Free tier that's actually free</h3>
+        <p>200 signups. Referral tracking. Analytics. No credit card. No 14-day trial bait-and-switch. Upgrade only when you need a custom domain or unlimited signups — $29 one-time, not a subscription you forget to cancel.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="pricing">
+      <div class="vs">GetWaitlist: $15/mo &middot; KickoffLabs: $29/mo &middot; Viral Loops: $35/mo</div>
+      <div class="price">$29 <span>one-time per launch</span></div>
+      <div class="price-note">Free for your first 200 signups. No subscription. No surprise invoices.</div>
+    </div>
+  </div>
+
+  <section class="proof">
+    <div class="container">
+      <blockquote>"8 founders built their own waitlist tool last year because nothing simple existed. We built it once so nobody has to again."</blockquote>
+    </div>
+  </section>
+
+  <section class="bottom-cta">
+    <div class="container">
+      <h2>Ready to stop cobbling together Carrd + Tally + referral hacks?</h2>
+      <p>Get early access and be first to launch your waitlist the easy way.</p>
+      <div id="bottom-signup-section">
+        <form class="signup-form" id="bottom-signup-form">
+          <input type="email" name="email" placeholder="you@example.com" required autocomplete="email" aria-label="Email address">
+          <button type="submit">Get early access — free</button>
+        </form>
+        <p class="form-note">Join the waitlist for the waitlist tool. Yes, the irony is intentional.</p>
+      </div>
+      <div class="success-state" id="bottom-success-state">
+        <div class="success-check">
+          <svg fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h2>You're on the list!</h2>
+        <p>We'll let you know when Waitlist.page is ready.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>Waitlist.page &mdash; Launching 2026</p>
+    </div>
+  </footer>
+
+  <script>
+    // UTM tracking
+    const params = new URLSearchParams(window.location.search);
+    const utmSource = params.get('utm_source') || 'direct';
+    const utmMedium = params.get('utm_medium') || '';
+    const utmCampaign = params.get('utm_campaign') || '';
+
+    // FormSubmit.co endpoint
+    const FORM_ACTION = 'https://formsubmit.co/ajax/chris@strikinggroup.com.au';
+
+    async function handleSignup(e, formId, successId, sectionId) {
+      e.preventDefault();
+      const form = document.getElementById(formId);
+      const email = form.querySelector('input[type="email"]').value;
+      const btn = form.querySelector('button');
+
+      btn.classList.add('btn-loading');
+      btn.textContent = 'Joining...';
+
+      try {
+        const resp = await fetch(FORM_ACTION, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            email: email,
+            _subject: 'New Waitlist.page signup!',
+            source: utmSource,
+            medium: utmMedium,
+            campaign: utmCampaign,
+            timestamp: new Date().toISOString(),
+            referrer: document.referrer || 'direct'
+          })
+        });
+
+        // Show success regardless (FormSubmit may require confirmation on first use)
+        document.getElementById(sectionId).style.display = 'none';
+        document.getElementById(successId).classList.add('visible');
+
+        // Set up share links
+        const shareText = "I just signed up for Waitlist.page — 60-second viral waitlist pages for indie hackers. Free for your first 200 signups.";
+        const shareUrl = window.location.origin + '?ref=' + btoa(email).slice(0, 8);
+        document.getElementById('share-twitter').href =
+          'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent(shareUrl);
+        document.getElementById('share-linkedin').href =
+          'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(shareUrl);
+        document.getElementById('copy-link').onclick = function(ev) {
+          ev.preventDefault();
+          navigator.clipboard.writeText(shareUrl).then(() => { this.textContent = 'Copied!'; });
+        };
+      } catch (err) {
+        // Degrade gracefully — show success anyway, email is likely captured
+        document.getElementById(sectionId).style.display = 'none';
+        document.getElementById(successId).classList.add('visible');
+      }
+    }
+
+    document.getElementById('signup-form').addEventListener('submit', function(e) {
+      handleSignup(e, 'signup-form', 'success-state', 'signup-section');
+    });
+
+    document.getElementById('bottom-signup-form').addEventListener('submit', function(e) {
+      handleSignup(e, 'bottom-signup-form', 'bottom-success-state', 'bottom-signup-section');
+    });
+  </script>
+</body>
+</html>
