@@ -1,0 +1,16 @@
+{
+  "name": "Waitlist.page",
+  "terminals": [
+    {
+      "name": "static-server",
+      "command": "python3 -m http.server 3000",
+      "description": "Serves the static site (index.html) at http://localhost:3000 for local preview and testing."
+    }
+  ],
+  "ports": [
+    {
+      "name": "web",
+      "port": 3000
+    }
+  ]
+}
